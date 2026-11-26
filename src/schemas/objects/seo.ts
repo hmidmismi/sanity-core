@@ -5,8 +5,9 @@ const MAX_TITLE = 60;
 const MAX_DESCRIPTION = 160;
 
 /**
- * Search and sharing metadata for a page. Each language has its own title and description; the front end falls back
- * to the document's own title and body when a field is empty.
+ * Search and sharing metadata for a page. Each language has its own description; the title is taken from the
+ * document's own title, so `metaTitle` is hidden from the form and kept only so stored values stay valid. The front end
+ * falls back to the document's own title and body when a field is empty.
  */
 export const seo = defineType({
   name: 'seo',
@@ -17,6 +18,7 @@ export const seo = defineType({
       name: 'metaTitle',
       title: 'Meta title',
       type: 'internationalizedArrayString',
+      hidden: true,
       description: `Shown in search results and browser tabs. Up to ${MAX_TITLE} characters.`,
       validation: (Rule) =>
         Rule.custom((items) =>

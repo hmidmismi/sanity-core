@@ -38,7 +38,7 @@ export function ReferenceRadioInput({ onChange, value, query, readOnly, path }: 
   if (error) return <Text size={1}>Could not load options: {error}</Text>;
 
   return (
-    <Stack space={3}>
+    <Stack gap={3}>
       {options.map((option) => (
         <Flex
           key={option._id}
