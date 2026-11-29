@@ -1,6 +1,9 @@
 // src/lib/components/FlexibleScheduleInput.tsx
 
-import { AddIcon, ChevronDownIcon, ChevronRightIcon, RemoveCircleIcon } from '@sanity/icons';
+import { AddIcon } from '@sanity/icons/Add';
+import { RemoveCircleIcon } from '@sanity/icons/RemoveCircle';
+import { ChevronDownIcon } from '@sanity/icons/ChevronDown';
+import { ChevronRightIcon } from '@sanity/icons/ChevronRight';
 import { Box, Button, Card, Flex, Stack, Text, TextInput } from '@sanity/ui';
 import { useCallback, useState } from 'react';
 import type { ObjectInputProps } from 'sanity';
@@ -162,7 +165,7 @@ export function FlexibleScheduleInput(props: ObjectInputProps<FlexibleScheduleVa
   const isDayOpen = (day: Day) => showAll || openDays.has(day);
 
   return (
-    <Stack space={2}>
+    <Stack gap={2}>
       <Flex justify="flex-end">
         <Button text={showAll ? 'Collapse all' : 'Show all'} mode="ghost" onClick={handleShowAll} />
       </Flex>
@@ -197,7 +200,7 @@ export function FlexibleScheduleInput(props: ObjectInputProps<FlexibleScheduleVa
 
               {isOpen && (
                 <Box padding={3}>
-                  <Stack space={2}>
+                  <Stack gap={2}>
                     {daySchedule.entries.map((entry) => (
                       <EntryRow
                         key={entry._key}

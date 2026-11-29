@@ -1,6 +1,7 @@
 // src/lib/components/FlexibleDateInput.tsx
 
-import { AddIcon, RemoveCircleIcon } from '@sanity/icons';
+import { AddIcon } from '@sanity/icons/Add';
+import { RemoveCircleIcon } from '@sanity/icons/RemoveCircle';
 import { Box, Button, Card, Flex, Stack, Switch, Text, TextInput } from '@sanity/ui';
 import { useCallback, useState } from 'react';
 import type { ObjectInputProps } from 'sanity';
@@ -107,7 +108,7 @@ function DateRow({
 
   return (
     <Card padding={3} radius={2} border>
-      <Stack space={3}>
+      <Stack gap={3}>
         <Flex justify="space-between" align="center">
           <Text size={1} weight="semibold" muted>
             {formatDateSummary(entry)}
@@ -205,7 +206,7 @@ export function FlexibleDateInput(props: FlexibleDateInputProps) {
   );
 
   return (
-    <Stack space={3}>
+    <Stack gap={3}>
       <Flex gap={3} align="center">
         <Flex gap={2} align="center">
           <Switch
@@ -270,7 +271,7 @@ export function FlexibleDateInput(props: FlexibleDateInputProps) {
           </Box>
         </Flex>
       ) : (
-        <Stack space={3}>
+        <Stack gap={3}>
           {entries.map((entry) => (
             <DateRow
               key={entry._key}
