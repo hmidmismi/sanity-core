@@ -5,8 +5,14 @@ import { localizedTitleField } from './textField';
 export const bodyField = () =>
   defineField({ name: 'body', title: 'Body', type: 'internationalizedArrayPortableTextBody' });
 
-/** Search and sharing metadata. */
-export const seoField = () => defineField({ name: 'seo', title: 'SEO', type: 'seo' });
+/** Search and sharing metadata, collapsed so it stays out of the way of the content. */
+export const seoField = () =>
+  defineField({
+    name: 'seo',
+    title: 'SEO',
+    type: 'seo',
+    options: { collapsible: true, collapsed: true },
+  });
 
 /** An event's dates and times. */
 export const eventDateField = () =>
